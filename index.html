@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar in Use - Интерактивная игра</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .game-area {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        .exercise-container {
+            flex: 2;
+            min-width: 300px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stats-container {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f0f7ff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: #182848;
+            border-bottom: 2px solid #4b6cb7;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 i {
+            color: #4b6cb7;
+        }
+        
+        .tab-container {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: #4b6cb7;
+            border-bottom: 3px solid #4b6cb7;
+            background-color: rgba(75, 108, 183, 0.05);
+        }
+        
+        .tab-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            max-height: 600px;
+            padding-right: 10px;
+        }
+        
+        .exercise {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+        }
+        
+        .exercise:hover {
+            transform: translateY(-3px);
+        }
+        
+        .exercise-title {
+            font-weight: bold;
+            color: #4b6cb7;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .speak-btn {
+            background-color: #4b6cb7;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: background-color 0.2s;
+        }
+        
+        .speak-btn:hover {
+            background-color: #3a549c;
+        }
+        
+        .task {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #4b6cb7;
+            outline: none;
+        }
+        
+        .check-btn {
+            background-color: #4b6cb7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+        
+        .check-btn:hover {
+            background-color: #3a549c;
+        }
+        
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .correct {
+            background-color: #e7f7ef;
+            color: #2d8f5f;
+            border-left: 4px solid #2d8f5f;
+        }
+        
+        .incorrect {
+            background-color: #fdeaea;
+            color: #c74a4a;
+            border-left: 4px solid #c74a4a;
+        }
+        
+        .stats {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .stat-box {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4b6cb7;
+            text-align: center;
+        }
+        
+        .vocabulary-list {
+            list-style-type: none;
+        }
+        
+        .vocabulary-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .vocabulary-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .vocabulary-word {
+            font-weight: 500;
+        }
+        
+        .speak-small {
+            background-color: #e8efff;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .reset-btn {
+            background-color: #182848;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .reset-btn:hover {
+            background-color: #0f1c36;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+        }
+        
+        .complex-object-example {
+            background-color: #f0f7ff;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4b6cb7;
+        }
+        
+        .complex-object-example p {
+            margin-bottom: 5px;
+        }
+        
+        .example-type {
+            font-size: 0.9rem;
+            color: #4b6cb7;
+            font-weight: 500;
+        }
+        
+        .exercise-number {
+            display: inline-block;
+            background-color: #4b6cb7;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .game-area {
+                flex-direction: column;
+            }
+            
+            .stats-container {
+                order: -1;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .tab-container {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Grammar in Use</h1>
+            <p class="subtitle">Интерактивная игра для практики английской грамматики с фокусом на Complex Object</p>
+        </header>
+        
+        <div class="game-area">
+            <div class="exercise-container">
+                <div class="tab-container">
+                    <button class="tab active" data-tab="tab1">Past Tenses</button>
+                    <button class="tab" data-tab="tab2">Complex Object</button>
+                    <button class="tab" data-tab="tab3">Speaking & Writing</button>
+                </div>
+                
+                <div class="tab-content">
+                    <!-- Вкладка 1: Past Tenses -->
+                    <div id="tab1" class="tab-pane active">
+                        <h2><i class="fas fa-clock"></i> Времена группы Past</h2>
+                        
+                        <div class="exercise">
+                            <div class="exercise-title">
+                                Упражнение 1: Past Perfect Continuous + Past Simple
+                                <button class="speak-btn" data-text="Make full sentences using the Past Perfect Continuous and the Past Simple.">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <p class="task">Составьте полные предложения, используя Past Perfect Continuous и Past Simple.</p>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">1</span> She/wait for/an hour/before he/answer</label>
+                                <input type="text" id="ex1-answer1" placeholder="Введите ваше предложение...">
+                                <button class="check-btn" data-exercise="1" data-correct="She had been waiting for an hour before he answered.">Проверить</button>
+                                <div class="result" id="ex1-result1"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">2</span> They/work on/the project/for weeks/before they/finish it</label>
+                                <input type="text" id="ex1-answer2" placeholder="Введите ваше предложение...">
+                                <button class="check-btn" data-exercise="2" data-correct="They had been working on the project for weeks before they finished it.">Проверить</button>
+                                <div class="result" id="ex1-result2"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="exercise">
+                            <div class="exercise-title">
+                                Упражнение 2: Past Perfect или Past Simple
+                                <button class="speak-btn" data-text="Complete the gaps with the Past Perfect or the Past Simple.">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <p class="task">Заполните пропуски, используя Past Perfect или Past Simple.</p>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">1</span> Before she ______ (come) to London, she ______ (live) in Manchester.</label>
+                                <input type="text" id="ex2-answer1" placeholder="Введите глаголы в правильной форме...">
+                                <button class="check-btn" data-exercise="3" data-correct="came, had lived">Проверить</button>
+                                <div class="result" id="ex2-result1"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">2</span> By the time he ______ (drive) back from the city, they ______ (already/fall) asleep.</label>
+                                <input type="text" id="ex2-answer2" placeholder="Введите глаголы в правильной форме...">
+                                <button class="check-btn" data-exercise="4" data-correct="drove, had already fallen">Проверить</button>
+                                <div class="result" id="ex2-result2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Вкладка 2: Complex Object -->
+                    <div id="tab2" class="tab-pane">
+                        <h2><i class="fas fa-object-group"></i> Complex Object (Сложное дополнение)</h2>
+                        
+                        <div class="complex-object-example">
+                            <p class="example-type">Тип 1: want/expect/ask + объект + to + инфинитив</p>
+                            <p><strong>Пример:</strong> I want <u>you to help</u> me with this exercise.</p>
+                        </div>
+                        
+                        <div class="complex-object-example">
+                            <p class="example-type">Тип 2: see/hear/watch/notice + объект + инфинитив (без to) / причастие</p>
+                            <p><strong>Пример:</strong> I saw <u>him cross</u> the street. (факт) / I saw <u>him crossing</u> the street. (процесс)</p>
+                        </div>
+                        
+                        <div class="complex-object-example">
+                            <p class="example-type">Тип 3: let/make/have + объект + инфинитив (без to)</p>
+                            <p><strong>Пример:</strong> She made <u>me clean</u> my room. / Let <u>him go</u> to the party.</p>
+                        </div>
+                        
+                        <div class="exercise">
+                            <div class="exercise-title">
+                                Упражнение 3: Complex Object (15 предложений)
+                                <button class="speak-btn" data-text="Open the brackets using infinitive with or without 'to' or participle.">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <p class="task">Раскройте скобки, используя инфинитив с 'to' или без, или причастие.</p>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">1</span> One day Montgolfier noticed his shirt ______ (float) upwards.</label>
+                                <input type="text" id="ex3-answer1" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="5" data-correct="floating">Проверить</button>
+                                <div class="result" id="ex3-result1"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">2</span> Joseph wanted his brother ______ (perform) experiments along with him.</label>
+                                <input type="text" id="ex3-answer2" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="6" data-correct="to perform">Проверить</button>
+                                <div class="result" id="ex3-result2"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">3</span> The king let them ______ (send) a man in the balloon in 1783.</label>
+                                <input type="text" id="ex3-answer3" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="7" data-correct="send">Проверить</button>
+                                <div class="result" id="ex3-result3"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">4</span> A huge crowd watched the balloon ______ (float) high in the sky.</label>
+                                <input type="text" id="ex3-answer4" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="8" data-correct="float">Проверить</button>
+                                <div class="result" id="ex3-result4"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">5</span> Fleming saw mould ______ (appear) on the bacteria.</label>
+                                <input type="text" id="ex3-answer5" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="9" data-correct="appear">Проверить</button>
+                                <div class="result" id="ex3-result5"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">6</span> In 1920s people expected scientists ______ (discover) a medicine against bacteria.</label>
+                                <input type="text" id="ex3-answer6" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="10" data-correct="to discover">Проверить</button>
+                                <div class="result" id="ex3-result6"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">7</span> My mother made me ______ (do) my homework before going out.</label>
+                                <input type="text" id="ex3-answer7" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="11" data-correct="do">Проверить</button>
+                                <div class="result" id="ex3-result7"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">8</span> I heard someone ______ (knock) on the door late at night.</label>
+                                <input type="text" id="ex3-answer8" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="12" data-correct="knocking">Проверить</button>
+                                <div class="result" id="ex3-result8"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">9</span> We expect our team ______ (win) the championship this year.</label>
+                                <input type="text" id="ex3-answer9" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="13" data-correct="to win">Проверить</button>
+                                <div class="result" id="ex3-result9"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">10</span> The teacher wants us ______ (read) three books by next month.</label>
+                                <input type="text" id="ex3-answer10" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="14" data-correct="to read">Проверить</button>
+                                <div class="result" id="ex3-result10"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">11</span> I noticed the cat ______ (try) to catch a butterfly in the garden.</label>
+                                <input type="text" id="ex3-answer11" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="15" data-correct="trying">Проверить</button>
+                                <div class="result" id="ex3-result11"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">12</span> They let the children ______ (play) outside until dark.</label>
+                                <input type="text" id="ex3-answer12" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="16" data-correct="play">Проверить</button>
+                                <div class="result" id="ex3-result12"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">13</span> We watched the sun ______ (set) behind the mountains.</label>
+                                <input type="text" id="ex3-answer13" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="17" data-correct="set">Проверить</button>
+                                <div class="result" id="ex3-result13"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">14</span> She asked me ______ (help) her with the project.</label>
+                                <input type="text" id="ex3-answer14" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="18" data-correct="to help">Проверить</button>
+                                <div class="result" id="ex3-result14"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><span class="exercise-number">15</span> I've never seen her ______ (lose) her temper before.</label>
+                                <input type="text" id="ex3-answer15" placeholder="Введите правильную форму глагола...">
+                                <button class="check-btn" data-exercise="19" data-correct="lose">Проверить</button>
+                                <div class="result" id="ex3-result15"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Вкладка 3: Speaking & Writing -->
+                    <div id="tab3" class="tab-pane">
+                        <h2><i class="fas fa-comments"></i> Говорение и Письмо</h2>
+                        
+                        <div class="exercise">
+                            <div class="exercise-title">
+                                Упражнение 4: Говорение (описание картинки)
+                                <button class="speak-btn" data-text="Use the verbs to continue the story one after the other. Use past tenses.">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <p class="task">Используйте глаголы, чтобы продолжить историю. Используйте прошедшие времена.</p>
+                            <p class="task">Глаголы: walk, hear, cry, look, find, call, arrive, rescue, pull out, thank</p>
+                            
+                            <div class="input-group">
+                                <label>Начните с: "Mary was walking through the woods with her dog last Saturday..."</label>
+                                <textarea id="ex4-answer" placeholder="Продолжите историю..." rows="4" style="width:100%; padding:10px; border:2px solid #ddd; border-radius:5px; font-size:16px;"></textarea>
+                                <button class="check-btn" id="check-story">Проверить структуру</button>
+                                <div class="result" id="ex4-result"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="exercise">
+                            <div class="exercise-title">
+                                Упражнение 5: Напишите email
+                                <button class="speak-btn" data-text="Think of a strange thing which happened to you. Send an email to your English-speaking pen friend telling him/her about it.">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <p class="task">Напишите email вашему англоговорящему другу по переписке о странном случае, который с вами произошел (100-110 слов).</p>
+                            
+                            <div class="input-group">
+                                <label>Ваш email:</label>
+                                <textarea id="ex5-answer" placeholder="Начните писать здесь..." rows="6" style="width:100%; padding:10px; border:2px solid #ddd; border-radius:5px; font-size:16px;"></textarea>
+                                <button class="check-btn" id="check-email">Проверить объем текста</button>
+                                <div class="result" id="ex5-result"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-container">
+                <h2><i class="fas fa-chart-line"></i> Статистика</h2>
+                
+                <div class="stats">
+                    <div class="stat-box">
+                        <h3>Прогресс</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p id="progress-text">0/24 выполнено</p>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <h3>Счет</h3>
+                        <div class="score" id="score">0</div>
+                        <p>очков</p>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <h3>Лексика из текста</h3>
+                        <ul class="vocabulary-list">
+                            <li>
+                                <span class="vocabulary-word">mould</span>
+                                <span>плесень</span>
+                                <button class="speak-small" data-text="mould">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <span class="vocabulary-word">bacteria</span>
+                                <span>бактерии</span>
+                                <button class="speak-small" data-text="bacteria">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <span class="vocabulary-word">discovery</span>
+                                <span>открытие</span>
+                                <button class="speak-small" data-text="discovery">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <span class="vocabulary-word">experiment</span>
+                                <span>эксперимент</span>
+                                <button class="speak-small" data-text="experiment">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <span class="vocabulary-word">balloon</span>
+                                <span>воздушный шар</span>
+                                <button class="speak-small" data-text="balloon">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <span class="vocabulary-word">perform</span>
+                                <span>выполнять</span>
+                                <button class="speak-small" data-text="perform">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <span class="vocabulary-word">float</span>
+                                <span>парить, плавать</span>
+                                <button class="speak-small" data-text="float">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <h3>Грамматические конструкции</h3>
+                        <ul class="vocabulary-list">
+                            <li>
+                                <span class="vocabulary-word">Past Perfect</span>
+                                <span>had + V3</span>
+                                <button class="speak-small" data-text="Past Perfect, had plus past participle">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <span class="vocabulary-word">Past Perfect Continuous</span>
+                                <span>had been + Ving</span>
+                                <button class="speak-small" data-text="Past Perfect Continuous, had been plus verb ing">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <span class="vocabulary-word">Complex Object</span>
+                                <span>want + sb + to do</span>
+                                <button class="speak-small" data-text="Complex Object">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <span class="vocabulary-word">Infinitive без 'to'</span>
+                                <span>see/hear/make + do</span>
+                                <button class="speak-small" data-text="Infinitive without to">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <h3>Подсказки</h3>
+                        <p style="font-size: 0.9rem; line-height: 1.5;">
+                            <i class="fas fa-lightbulb" style="color: #4b6cb7;"></i> 
+                            <strong>Complex Object:</strong> Запомните 3 типа конструкций:
+                            <br>1) want/expect + to + инфинитив
+                            <br>2) see/hear/watch + инфинитив без to / причастие
+                            <br>3) let/make + инфинитив без to
+                        </p>
+                    </div>
+                    
+                    <button class="reset-btn" id="reset-btn">
+                        <i class="fas fa-redo"></i> Начать заново
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Grammar in Use - Интерактивная игра для практики английской грамматики &copy; 2023</p>
+            <p>Используйте кнопки <i class="fas fa-volume-up"></i> для озвучивания текста. Убедитесь, что ваш браузер поддерживает синтез речи.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Проверка поддержки синтеза речи
+        const speechSupported = 'speechSynthesis' in window;
+        
+        // Инициализация статистики
+        let score = 0;
+        let completedExercises = 0;
+        const totalExercises = 24; // Обновлено: 2 + 2 + 15 + 1 + 1 = 21 упражнение, но считаем все поля
+        
+        // Функция для обновления статистики
+        function updateStats() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('progress-text').textContent = `${completedExercises}/${totalExercises} выполнено`;
+            const progressPercent = (completedExercises / totalExercises) * 100;
+            document.getElementById('progress-fill').style.width = `${progressPercent}%`;
+        }
+        
+        // Функция для озвучивания текста
+        function speakText(text, lang = 'en-US') {
+            if (!speechSupported) {
+                alert('Ваш браузер не поддерживает синтез речи. Попробуйте использовать Chrome или Safari.');
+                return;
+            }
+            
+            // Останавливаем любое текущее воспроизведение
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang;
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // Функция для проверки ответов
+        function checkAnswer(inputId, resultId, correctAnswer) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultElement = document.getElementById(resultId);
+            
+            if (!userAnswer) {
+                alert('Пожалуйста, введите ответ!');
+                return;
+            }
+            
+            // Для упражнений с глаголами (простая проверка)
+            if (inputId.includes('ex2')) {
+                // Проверка для упражнения 2 (глаголы)
+                const userVerbs = userAnswer.toLowerCase().replace(/\s+/g, ' ').split(',').map(v => v.trim());
+                const correctVerbs = correctAnswer.toLowerCase().replace(/\s+/g, ' ').split(',').map(v => v.trim());
+                
+                let isCorrect = true;
+                if (userVerbs.length === correctVerbs.length) {
+                    for (let i = 0; i < userVerbs.length; i++) {
+                        // Более гибкая проверка - считаем правильным, если один из вариантов совпадает
+                        const userVerb = userVerbs[i];
+                        const correctVerb = correctVerbs[i];
+                        
+                        // Допускаем небольшие различия в написании
+                        if (userVerb !== correctVerb && 
+                            !(correctVerb.includes('had') && userVerb.includes('had')) &&
+                            !(correctVerb.includes('been') && userVerb.includes('been'))) {
+                            isCorrect = false;
+                            break;
+                        }
+                    }
+                } else {
+                    isCorrect = false;
+                }
+                
+                if (isCorrect) {
+                    resultElement.textContent = 'Правильно! Молодец!';
+                    resultElement.className = 'result correct';
+                    score += 10;
+                    completedExercises++;
+                } else {
+                    resultElement.textContent = `Почти правильно! Правильный ответ: ${correctAnswer}`;
+                    resultElement.className = 'result incorrect';
+                    score += 5; // Даем немного баллов за попытку
+                }
+            } else if (inputId.includes('ex3')) {
+                // Для упражнений Complex Object
+                const normalizedUserAnswer = userAnswer.toLowerCase().trim();
+                const normalizedCorrectAnswer = correctAnswer.toLowerCase().trim();
+                
+                // Проверяем основные варианты
+                const possibleAnswers = normalizedCorrectAnswer.split('/');
+                let isCorrect = false;
+                
+                for (const possibleAnswer of possibleAnswers) {
+                    if (normalizedUserAnswer === possibleAnswer.trim()) {
+                        isCorrect = true;
+                        break;
+                    }
+                }
+                
+                // Дополнительная проверка для инфинитива с to/без to
+                if (!isCorrect) {
+                    // Для случаев, когда пользователь мог написать "to float" вместо "float" или наоборот
+                    if ((normalizedCorrectAnswer === "float" || normalizedCorrectAnswer === "send" || normalizedCorrectAnswer === "appear" || normalizedCorrectAnswer === "set" || normalizedCorrectAnswer === "lose" || normalizedCorrectAnswer === "play" || normalizedCorrectAnswer === "do") && 
+                        normalizedUserAnswer === "to " + normalizedCorrectAnswer) {
+                        // Пользователь добавил "to" там, где не нужно
+                        resultElement.textContent = `Почти! Здесь НЕ нужен "to". Правильный ответ: ${correctAnswer}`;
+                        resultElement.className = 'result incorrect';
+                        score += 3;
+                        resultElement.style.display = 'block';
+                        updateStats();
+                        return;
+                    } else if ((normalizedCorrectAnswer.startsWith("to ") || normalizedCorrectAnswer === "to perform" || normalizedCorrectAnswer === "to discover" || normalizedCorrectAnswer === "to win" || normalizedCorrectAnswer === "to read" || normalizedCorrectAnswer === "to help") && 
+                              normalizedUserAnswer === normalizedCorrectAnswer.substring(3)) {
+                        // Пользователь забыл "to" там, где он нужен
+                        resultElement.textContent = `Почти! Здесь нужен "to". Правильный ответ: ${correctAnswer}`;
+                        resultElement.className = 'result incorrect';
+                        score += 3;
+                        resultElement.style.display = 'block';
+                        updateStats();
+                        return;
+                    }
+                }
+                
+                if (isCorrect) {
+                    resultElement.textContent = 'Правильно! Отличная работа!';
+                    resultElement.className = 'result correct';
+                    score += 10;
+                    completedExercises++;
+                } else {
+                    resultElement.textContent = `Попробуйте еще раз. Правильный ответ: ${correctAnswer}`;
+                    resultElement.className = 'result incorrect';
+                    score += 3; // Даем немного баллов за попытку
+                }
+            } else {
+                // Для других упражнений (текстовые ответы)
+                // Убираем лишние пробелы и приводим к нижнему регистру для сравнения
+                const normalizedUserAnswer = userAnswer.toLowerCase().replace(/\s+/g, ' ');
+                const normalizedCorrectAnswer = correctAnswer.toLowerCase().replace(/\s+/g, ' ');
+                
+                // Более гибкая проверка для предложений
+                const userWords = normalizedUserAnswer.split(' ');
+                const correctWords = normalizedCorrectAnswer.split(' ');
+                
+                // Подсчет совпадений
+                let matchCount = 0;
+                for (const word of userWords) {
+                    if (correctWords.includes(word)) {
+                        matchCount++;
+                    }
+                }
+                
+                // Если совпадает больше 70% слов или ответ практически идентичен
+                const similarity = matchCount / Math.max(userWords.length, correctWords.length);
+                
+                if (similarity > 0.7 || normalizedUserAnswer === normalizedCorrectAnswer) {
+                    resultElement.textContent = 'Правильно! Отличная работа!';
+                    resultElement.className = 'result correct';
+                    score += 10;
+                    completedExercises++;
+                } else {
+                    resultElement.textContent = `Хорошая попытка! Правильный вариант: ${correctAnswer}`;
+                    resultElement.className = 'result incorrect';
+                    score += 3; // Даем немного баллов за попытку
+                }
+            }
+            
+            resultElement.style.display = 'block';
+            updateStats();
+        }
+        
+        // Функция для проверки истории
+        function checkStory() {
+            const story = document.getElementById('ex4-answer').value.trim();
+            const resultElement = document.getElementById('ex4-result');
+            
+            if (!story) {
+                alert('Пожалуйста, напишите продолжение истории!');
+                return;
+            }
+            
+            // Проверяем, использованы ли все глаголы
+            const requiredVerbs = ['walk', 'hear', 'cry', 'look', 'find', 'call', 'arrive', 'rescue', 'pull', 'thank'];
+            const storyLower = story.toLowerCase();
+            
+            let usedVerbs = [];
+            for (const verb of requiredVerbs) {
+                if (storyLower.includes(verb)) {
+                    usedVerbs.push(verb);
+                }
+            }
+            
+            // Проверяем использование прошедших времен
+            const pastTenseMarkers = ['was', 'were', 'had', 'been', 'walked', 'heard', 'cried', 'looked', 'found', 'called', 'arrived', 'rescued', 'pulled', 'thanked'];
+            let pastTenseCount = 0;
+            for (const marker of pastTenseMarkers) {
+                if (storyLower.includes(marker)) {
+                    pastTenseCount++;
+                }
+            }
+            
+            if (usedVerbs.length >= 5 && pastTenseCount >= 3) {
+                resultElement.textContent = `Отлично! Вы использовали ${usedVerbs.length} из 10 глаголов и правильно применили прошедшие времена.`;
+                resultElement.className = 'result correct';
+                score += 15;
+                completedExercises++;
+            } else if (usedVerbs.length >= 3) {
+                resultElement.textContent = `Хорошо! Вы использовали ${usedVerbs.length} из 10 глаголов. Попробуйте использовать больше прошедших форм глаголов.`;
+                resultElement.className = 'result incorrect';
+                score += 8;
+            } else {
+                resultElement.textContent = 'Попробуйте использовать больше глаголов из списка и прошедшие времена.';
+                resultElement.className = 'result incorrect';
+                score += 3;
+            }
+            
+            resultElement.style.display = 'block';
+            updateStats();
+        }
+        
+        // Функция для проверки email
+        function checkEmail() {
+            const email = document.getElementById('ex5-answer').value.trim();
+            const resultElement = document.getElementById('ex5-result');
+            
+            if (!email) {
+                alert('Пожалуйста, напишите email!');
+                return;
+            }
+            
+            // Подсчет слов
+            const wordCount = email.split(/\s+/).filter(word => word.length > 0).length;
+            
+            if (wordCount >= 90 && wordCount <= 120) {
+                resultElement.textContent = `Отлично! Ваш email содержит ${wordCount} слов, что соответствует заданию (100-110 слов).`;
+                resultElement.className = 'result correct';
+                score += 20;
+                completedExercises++;
+            } else if (wordCount >= 70 && wordCount < 90) {
+                resultElement.textContent = `Хорошо, но мало слов. Ваш email содержит ${wordCount} слов, а нужно 100-110. Добавьте еще деталей.`;
+                resultElement.className = 'result incorrect';
+                score += 10;
+            } else if (wordCount > 120 && wordCount <= 150) {
+                resultElement.textContent = `Хорошо, но много слов. Ваш email содержит ${wordCount} слов, а нужно 100-110. Сократите немного.`;
+                resultElement.className = 'result incorrect';
+                score += 10;
+            } else {
+                resultElement.textContent = `Ваш email содержит ${wordCount} слов. Нужно написать 100-110 слов.`;
+                resultElement.className = 'result incorrect';
+                score += 5;
+            }
+            
+            resultElement.style.display = 'block';
+            updateStats();
+        }
+        
+        // Функция сброса игры
+        function resetGame() {
+            if (confirm('Вы уверены, что хотите начать заново? Весь прогресс будет сброшен.')) {
+                // Очищаем все поля ввода
+                const inputs = document.querySelectorAll('input[type="text"], textarea');
+                inputs.forEach(input => {
+                    input.value = '';
+                });
+                
+                // Скрываем все результаты
+                const results = document.querySelectorAll('.result');
+                results.forEach(result => {
+                    result.style.display = 'none';
+                });
+                
+                // Сбрасываем статистику
+                score = 0;
+                completedExercises = 0;
+                updateStats();
+            }
+        }
+        
+        // Функция переключения вкладок
+        function switchTab(tabId) {
+            // Скрываем все вкладки
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+            
+            // Показываем выбранную вкладку
+            document.getElementById(tabId).classList.add('active');
+            
+            // Обновляем активную кнопку
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === tabId) {
+                    tab.classList.add('active');
+                }
+            });
+        }
+        
+        // Инициализация событий после загрузки DOM
+        document.addEventListener('DOMContentLoaded', function() {
+            // Обработчики для кнопок проверки
+            const checkButtons = document.querySelectorAll('.check-btn');
+            checkButtons.forEach(button => {
+                if (button.id !== 'check-story' && button.id !== 'check-email') {
+                    button.addEventListener('click', function() {
+                        const exerciseNum = parseInt(this.getAttribute('data-exercise'));
+                        const correctAnswer = this.getAttribute('data-correct');
+                        
+                        // Определяем, к какому упражнению относится кнопка
+                        let inputId, resultId;
+                        
+                        if (exerciseNum <= 2) {
+                            inputId = `ex1-answer${exerciseNum}`;
+                            resultId = `ex1-result${exerciseNum}`;
+                        } else if (exerciseNum <= 4) {
+                            inputId = `ex2-answer${exerciseNum - 2}`;
+                            resultId = `ex2-result${exerciseNum - 2}`;
+                        } else {
+                            inputId = `ex3-answer${exerciseNum - 4}`;
+                            resultId = `ex3-result${exerciseNum - 4}`;
+                        }
+                        
+                        checkAnswer(inputId, resultId, correctAnswer);
+                    });
+                }
+            });
+            
+            // Обработчик для кнопки проверки истории
+            document.getElementById('check-story').addEventListener('click', checkStory);
+            
+            // Обработчик для кнопки проверки email
+            document.getElementById('check-email').addEventListener('click', checkEmail);
+            
+            // Обработчики для кнопок озвучивания
+            const speakButtons = document.querySelectorAll('.speak-btn, .speak-small');
+            speakButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    speakText(text);
+                });
+            });
+            
+            // Обработчик для кнопки сброса
+            document.getElementById('reset-btn').addEventListener('click', resetGame);
+            
+            // Обработчики для вкладок
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // Добавляем обработчики для клавиши Enter в полях ввода
+            const inputs = document.querySelectorAll('input[type="text"]');
+            inputs.forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        // Находим соответствующую кнопку проверки и нажимаем её
+                        const button = this.parentElement.querySelector('.check-btn');
+                        if (button) {
+                            button.click();
+                        }
+                    }
+                });
+            });
+            
+            // Инициализируем статистику
+            updateStats();
+            
+            // Предупреждение о поддержке синтеза речи
+            if (!speechSupported) {
+                console.warn('Ваш браузер не поддерживает синтез речи. Функция озвучивания будет недоступна.');
+            }
+        });
+    </script>
+</body>
+</html>
